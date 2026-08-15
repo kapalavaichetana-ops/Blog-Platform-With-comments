@@ -1,0 +1,1103 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Post | BlogSphere</title>
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet">
+
+    <link
+        rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <link
+        href="https://unpkg.com/aos@2.3.4/dist/aos.css"
+        rel="stylesheet">
+
+    <style>
+
+        body {
+
+            min-height: 100vh;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #eef5ff,
+                    #f8f9ff
+                );
+
+        }
+
+        .navbar {
+
+            background: white;
+
+        }
+
+        .navbar-brand {
+
+            font-size: 24px;
+            font-weight: 700;
+
+        }
+
+        .page-container {
+
+            max-width: 900px;
+
+            margin: auto;
+
+            padding: 60px 15px;
+
+        }
+
+        .post-card {
+
+            background: white;
+
+            border-radius: 25px;
+
+            padding: 45px;
+
+            box-shadow:
+                0 15px 40px
+                rgba(0, 0, 0, .10);
+
+        }
+
+        .post-title {
+
+            font-size: 38px;
+
+            font-weight: 700;
+
+            color: #212529;
+
+        }
+
+        .post-content {
+
+            font-size: 18px;
+
+            line-height: 1.8;
+
+            white-space: pre-wrap;
+
+            color: #495057;
+
+        }
+
+        .author-info {
+
+            color: #6c757d;
+
+        }
+
+        .action-btn {
+
+            border-radius: 10px;
+
+            padding: 9px 18px;
+
+        }
+
+        .comment-card {
+
+            background: #f8f9fa;
+
+            border-radius: 15px;
+
+            padding: 18px;
+
+            margin-bottom: 15px;
+
+        }
+
+        .loading {
+
+            text-align: center;
+
+            padding: 100px 20px;
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     NAVBAR
+===================================================== -->
+
+<nav class="navbar shadow-sm">
+
+    <div class="container">
+
+        <a
+            href="/"
+            class="navbar-brand text-primary">
+
+            <i class="bi bi-journal-richtext"></i>
+
+            BlogSphere
+
+        </a>
+
+
+        <a
+            href="/"
+            class="btn btn-outline-primary">
+
+            <i class="bi bi-house"></i>
+
+            Home
+
+        </a>
+
+    </div>
+
+</nav>
+
+
+
+<!-- =====================================================
+     MAIN
+===================================================== -->
+
+<div class="page-container">
+
+
+    <!-- LOADING -->
+
+    <div
+        id="loading"
+        class="loading">
+
+        <div
+            class="spinner-border text-primary">
+        </div>
+
+        <p class="mt-3 text-muted">
+
+            Loading post...
+
+        </p>
+
+    </div>
+
+
+
+    <!-- ERROR -->
+
+    <div
+        id="errorBox"
+        class="alert alert-danger d-none">
+
+        <i class="bi bi-exclamation-triangle"></i>
+
+        <span id="errorText"></span>
+
+    </div>
+
+
+
+    <!-- POST -->
+
+    <div
+        id="postCard"
+        class="post-card d-none"
+        data-aos="fade-up">
+
+
+        <!-- TITLE -->
+
+        <h1
+            id="postTitle"
+            class="post-title">
+
+        </h1>
+
+
+
+        <!-- AUTHOR -->
+
+        <div
+            class="author-info mt-3 mb-4">
+
+            <i class="bi bi-person-circle"></i>
+
+            <span id="postAuthor"></span>
+
+            <span class="mx-2">•</span>
+
+            <span id="postDate"></span>
+
+        </div>
+
+
+
+        <hr>
+
+
+
+        <!-- CONTENT -->
+
+        <div
+            id="postContent"
+            class="post-content mt-4">
+
+        </div>
+
+
+
+        <!-- ACTION BUTTONS -->
+
+        <div
+            id="actionButtons"
+            class="mt-4 d-none">
+
+            <a
+                id="editButton"
+                class="btn btn-primary action-btn">
+
+                <i class="bi bi-pencil-square"></i>
+
+                Edit
+
+            </a>
+
+
+            <button
+                id="deleteButton"
+                class="btn btn-danger action-btn ms-2">
+
+                <i class="bi bi-trash"></i>
+
+                Delete
+
+            </button>
+
+        </div>
+
+
+
+        <!-- DELETE MESSAGE -->
+
+        <div
+            id="deleteMessage"
+            class="alert alert-success d-none mt-4">
+
+            <i class="bi bi-check-circle"></i>
+
+            Post deleted successfully.
+
+        </div>
+
+
+    </div>
+
+
+
+    <!-- COMMENTS -->
+
+    <div
+        id="commentsSection"
+        class="post-card mt-4 d-none">
+
+        <h3 class="fw-bold mb-4">
+
+            <i class="bi bi-chat-left-text"></i>
+
+            Comments
+
+        </h3>
+
+
+        <div id="commentsList">
+
+        </div>
+
+
+
+        <!-- COMMENT FORM -->
+
+        <div
+            id="commentFormContainer"
+            class="mt-4">
+
+            <textarea
+                id="commentInput"
+                class="form-control"
+                rows="3"
+                placeholder="Write a comment...">
+            </textarea>
+
+
+            <button
+                id="commentButton"
+                class="btn btn-primary mt-3">
+
+                <i class="bi bi-send"></i>
+
+                Add Comment
+
+            </button>
+
+
+            <div
+                id="commentError"
+                class="alert alert-danger d-none mt-3">
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<script
+    src="https://unpkg.com/aos@2.3.4/dist/aos.js">
+</script>
+
+
+<script>
+
+AOS.init();
+
+
+/* =====================================================
+   GET POST ID
+===================================================== */
+
+const pathParts =
+    window.location.pathname
+        .split("/")
+        .filter(Boolean);
+
+
+let postId =
+    pathParts[pathParts.length - 1];
+
+
+console.log(
+    "POST ID:",
+    postId
+);
+
+
+/* =====================================================
+   ELEMENTS
+===================================================== */
+
+const loading =
+    document.getElementById("loading");
+
+const errorBox =
+    document.getElementById("errorBox");
+
+const errorText =
+    document.getElementById("errorText");
+
+const postCard =
+    document.getElementById("postCard");
+
+const commentsSection =
+    document.getElementById("commentsSection");
+
+const actionButtons =
+    document.getElementById("actionButtons");
+
+const editButton =
+    document.getElementById("editButton");
+
+const deleteButton =
+    document.getElementById("deleteButton");
+
+
+/* =====================================================
+   TOKEN
+===================================================== */
+
+const token =
+    localStorage.getItem("token");
+
+
+/* =====================================================
+   LOAD POST
+===================================================== */
+
+async function loadPost() {
+
+    try {
+
+        const response =
+            await fetch(
+                "/api/posts/" +
+                postId +
+                "/",
+                {
+
+                    method: "GET",
+
+                    headers: {
+
+                        "Accept":
+                            "application/json"
+
+                    }
+
+                }
+            );
+
+
+        const data =
+            await response.json();
+
+
+        console.log(
+            "POST DATA:",
+            data
+        );
+
+
+        if (!response.ok) {
+
+            throw new Error(
+                data.detail ||
+                data.error ||
+                "Unable to load post."
+            );
+
+        }
+
+
+        /* ==========================================
+           DISPLAY POST
+        =========================================== */
+
+        document.getElementById(
+            "postTitle"
+        ).textContent =
+            data.title;
+
+
+        document.getElementById(
+            "postContent"
+        ).textContent =
+            data.content;
+
+
+        document.getElementById(
+            "postAuthor"
+        ).textContent =
+            "By " +
+            data.author_username;
+
+
+        document.getElementById(
+            "postDate"
+        ).textContent =
+            formatDate(
+                data.created_at
+            );
+
+
+        /* ==========================================
+           CHECK OWNER
+        =========================================== */
+
+        const currentUsername =
+            localStorage.getItem(
+                "username"
+            );
+
+
+        if (
+            token &&
+            currentUsername &&
+            currentUsername ===
+            data.author_username
+        ) {
+
+            actionButtons.classList.remove(
+                "d-none"
+            );
+
+
+            editButton.href =
+                "/post-form/" +
+                data.id +
+                "/";
+
+        }
+
+
+        /* ==========================================
+           COMMENTS
+        =========================================== */
+
+        displayComments(
+            data.comments || []
+        );
+
+
+        /* ==========================================
+           SHOW
+        =========================================== */
+
+        loading.classList.add(
+            "d-none"
+        );
+
+        postCard.classList.remove(
+            "d-none"
+        );
+
+        commentsSection.classList.remove(
+            "d-none"
+        );
+
+    }
+
+    catch(error) {
+
+        console.error(
+            error
+        );
+
+
+        loading.classList.add(
+            "d-none"
+        );
+
+
+        errorText.textContent =
+            error.message;
+
+
+        errorBox.classList.remove(
+            "d-none"
+        );
+
+    }
+
+}
+
+
+
+/* =====================================================
+   DELETE POST
+===================================================== */
+
+deleteButton.addEventListener(
+    "click",
+    async function () {
+
+
+        const confirmDelete =
+            confirm(
+                "Are you sure you want to delete this post?"
+            );
+
+
+        if (!confirmDelete) {
+
+            return;
+
+        }
+
+
+        if (!token) {
+
+            alert(
+                "Please login first."
+            );
+
+            window.location.href =
+                "/login/";
+
+            return;
+
+        }
+
+
+        deleteButton.disabled =
+            true;
+
+
+        deleteButton.innerHTML = `
+
+            <span
+                class="spinner-border
+                       spinner-border-sm
+                       me-2">
+            </span>
+
+            Deleting...
+
+        `;
+
+
+        try {
+
+            const response =
+                await fetch(
+                    "/api/posts/" +
+                    postId +
+                    "/",
+                    {
+
+                        method: "DELETE",
+
+                        headers: {
+
+                            "Authorization":
+                                "Token " +
+                                token,
+
+                            "Accept":
+                                "application/json"
+
+                        }
+
+                    }
+                );
+
+
+            console.log(
+                "DELETE STATUS:",
+                response.status
+            );
+
+
+            if (
+                response.status === 401
+            ) {
+
+                localStorage.removeItem(
+                    "token"
+                );
+
+                localStorage.removeItem(
+                    "username"
+                );
+
+                alert(
+                    "Your login session expired."
+                );
+
+                window.location.href =
+                    "/login/";
+
+                return;
+
+            }
+
+
+            if (
+                response.status === 403
+            ) {
+
+                throw new Error(
+                    "You can delete only your own post."
+                );
+
+            }
+
+
+            if (
+                !response.ok &&
+                response.status !== 204
+            ) {
+
+                let data = {};
+
+                try {
+
+                    data =
+                        await response.json();
+
+                }
+
+                catch(e) {}
+
+                throw new Error(
+                    data.detail ||
+                    data.error ||
+                    "Failed to delete post."
+                );
+
+            }
+
+
+            deleteMessage.classList.remove(
+                "d-none"
+            );
+
+
+            postCard.classList.add(
+                "d-none"
+            );
+
+
+            commentsSection.classList.add(
+                "d-none"
+            );
+
+
+            setTimeout(
+                function () {
+
+                    window.location.href =
+                        "/";
+
+                },
+                1200
+            );
+
+        }
+
+        catch(error) {
+
+            console.error(
+                error
+            );
+
+
+            alert(
+                error.message
+            );
+
+
+            deleteButton.disabled =
+                false;
+
+
+            deleteButton.innerHTML = `
+
+                <i class="bi bi-trash"></i>
+
+                Delete
+
+            `;
+
+        }
+
+    }
+);
+
+
+
+/* =====================================================
+   DISPLAY COMMENTS
+===================================================== */
+
+function displayComments(
+    comments
+) {
+
+    const commentsList =
+        document.getElementById(
+            "commentsList"
+        );
+
+
+    commentsList.innerHTML = "";
+
+
+    if (
+        comments.length === 0
+    ) {
+
+        commentsList.innerHTML = `
+
+            <p class="text-muted">
+
+                No comments yet.
+
+            </p>
+
+        `;
+
+        return;
+
+    }
+
+
+    comments.forEach(
+        function(comment) {
+
+            const div =
+                document.createElement(
+                    "div"
+                );
+
+
+            div.className =
+                "comment-card";
+
+
+            div.innerHTML = `
+
+                <div class="fw-semibold">
+
+                    <i class="bi bi-person-circle"></i>
+
+                    ${escapeHtml(
+                        comment.author_username
+                    )}
+
+                </div>
+
+                <div class="mt-2">
+
+                    ${escapeHtml(
+                        comment.content
+                    )}
+
+                </div>
+
+            `;
+
+
+            commentsList.appendChild(
+                div
+            );
+
+        }
+    );
+
+}
+
+
+
+/* =====================================================
+   ADD COMMENT
+===================================================== */
+
+document
+    .getElementById("commentButton")
+    .addEventListener(
+        "click",
+        async function() {
+
+
+            if (!token) {
+
+                alert(
+                    "Please login to comment."
+                );
+
+                window.location.href =
+                    "/login/";
+
+                return;
+
+            }
+
+
+            const input =
+                document.getElementById(
+                    "commentInput"
+                );
+
+
+            const comment =
+                input.value.trim();
+
+
+            if (!comment) {
+
+                showCommentError(
+                    "Please write a comment."
+                );
+
+                return;
+
+            }
+
+
+            try {
+
+                const response =
+                    await fetch(
+                        "/api/comments/",
+                        {
+
+                            method: "POST",
+
+                            headers: {
+
+                                "Content-Type":
+                                    "application/json",
+
+                                "Authorization":
+                                    "Token " +
+                                    token,
+
+                                "Accept":
+                                    "application/json"
+
+                            },
+
+                            body:
+                                JSON.stringify({
+
+                                    post:
+                                        parseInt(
+                                            postId
+                                        ),
+
+                                    content:
+                                        comment
+
+                                })
+
+                        }
+                    );
+
+
+                const data =
+                    await response.json();
+
+
+                if (!response.ok) {
+
+                    throw new Error(
+                        data.detail ||
+                        data.error ||
+                        "Failed to add comment."
+                    );
+
+                }
+
+
+                input.value = "";
+
+
+                loadPost();
+
+            }
+
+            catch(error) {
+
+                showCommentError(
+                    error.message
+                );
+
+            }
+
+        }
+    );
+
+
+
+/* =====================================================
+   DATE FORMAT
+===================================================== */
+
+function formatDate(
+    dateString
+) {
+
+    if (!dateString) {
+
+        return "";
+
+    }
+
+
+    const date =
+        new Date(
+            dateString
+        );
+
+
+    return date.toLocaleDateString(
+        "en-IN",
+        {
+            day: "numeric",
+            month: "short",
+            year: "numeric"
+        }
+    );
+
+}
+
+
+
+/* =====================================================
+   COMMENT ERROR
+===================================================== */
+
+function showCommentError(
+    message
+) {
+
+    const box =
+        document.getElementById(
+            "commentError"
+        );
+
+
+    box.textContent =
+        message;
+
+
+    box.classList.remove(
+        "d-none"
+    );
+
+}
+
+
+
+/* =====================================================
+   HTML ESCAPE
+===================================================== */
+
+function escapeHtml(
+    text
+) {
+
+    const div =
+        document.createElement(
+            "div"
+        );
+
+    div.textContent =
+        text || "";
+
+    return div.innerHTML;
+
+}
+
+
+
+/* =====================================================
+   START
+===================================================== */
+
+loadPost();
+
+</script>
+
+
+</body>
+
+</html>

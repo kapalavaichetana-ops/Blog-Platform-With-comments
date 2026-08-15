@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Create Post | BlogSphere</title>
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet">
+
+    <link
+        rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <link
+        href="https://unpkg.com/aos@2.3.4/dist/aos.css"
+        rel="stylesheet">
+
+    <style>
+
+        body {
+            min-height: 100vh;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #eef5ff,
+                    #f8f9ff
+                );
+
+            font-family: Arial, sans-serif;
+        }
+
+        .navbar {
+            background: white;
+        }
+
+        .navbar-brand {
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .post-container {
+            min-height: calc(100vh - 70px);
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            padding: 50px 15px;
+        }
+
+        .post-card {
+            width: 100%;
+            max-width: 800px;
+
+            background: white;
+
+            padding: 45px;
+
+            border-radius: 25px;
+
+            box-shadow:
+                0 15px 40px
+                rgba(0, 0, 0, 0.10);
+        }
+
+        .post-icon {
+            width: 85px;
+            height: 85px;
+
+            margin: auto;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 50%;
+
+            background: #e8f1ff;
+            color: #0d6efd;
+
+            font-size: 40px;
+        }
+
+        .form-control {
+            padding: 13px 15px;
+            border-radius: 12px;
+        }
+
+        textarea {
+            min-height: 280px;
+            resize: vertical;
+        }
+
+        .btn-post {
+            padding: 13px;
+            border-radius: 12px;
+            font-weight: 600;
+        }
+
+        .character-count {
+            font-size: 13px;
+            color: #6c757d;
+            text-align: right;
+            margin-top: 5px;
+        }
+
+        @media (max-width: 576px) {
+
+            .post-card {
+                padding: 25px;
+            }
+
+            .post-icon {
+                width: 70px;
+                height: 70px;
+                font-size: 32px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     NAVBAR
+===================================================== -->
+
+<nav class="navbar shadow-sm">
+
+    <div class="container">
+
+        <a
+            href="/"
+            class="navbar-brand text-primary">
+
+            <i class="bi bi-journal-richtext"></i>
+
+            BlogSphere
+
+        </a>
+
+        <a
+            href="/"
+            class="btn btn-outline-primary">
+
+            <i class="bi bi-house"></i>
+
+            Home
+
+        </a>
+
+    </div>
+
+</nav>
+
+
+
+<!-- =====================================================
+     CREATE POST
+===================================================== -->
+
+<div class="post-container">
+
+    <div
+        class="post-card"
+        data-aos="zoom-in">
+
+
+        <div class="text-center mb-4">
+
+            <div class="post-icon">
+
+                <i class="bi bi-pencil-square"></i>
+
+            </div>
+
+            <h2 class="fw-bold mt-4">
+
+                Create New Post
+
+            </h2>
+
+            <p class="text-muted">
+
+                Share your thoughts with the BlogSphere community.
+
+            </p>
+
+        </div>
+
+
+
+        <!-- ERROR -->
+
+        <div
+            id="errorMessage"
+            class="alert alert-danger d-none">
+
+            <i class="bi bi-exclamation-triangle"></i>
+
+            <span id="errorText"></span>
+
+        </div>
+
+
+
+        <!-- SUCCESS -->
+
+        <div
+            id="successMessage"
+            class="alert alert-success d-none">
+
+            <i class="bi bi-check-circle"></i>
+
+            <span id="successText"></span>
+
+        </div>
+
+
+
+        <!-- FORM -->
+
+        <form id="postForm">
+
+
+            <!-- TITLE -->
+
+            <div class="mb-4">
+
+                <label
+                    class="form-label fw-semibold">
+
+                    <i class="bi bi-type-h1 text-primary"></i>
+
+                    Post Title
+
+                </label>
+
+                <input
+                    type="text"
+                    id="title"
+                    class="form-control"
+                    placeholder="Enter your post title"
+                    maxlength="200"
+                    required>
+
+                <div class="character-count">
+
+                    <span id="titleCount">0</span>
+                    / 200
+
+                </div>
+
+            </div>
+
+
+
+            <!-- CONTENT -->
+
+            <div class="mb-4">
+
+                <label
+                    class="form-label fw-semibold">
+
+                    <i class="bi bi-file-text text-primary"></i>
+
+                    Content
+
+                </label>
+
+                <textarea
+                    id="content"
+                    class="form-control"
+                    placeholder="Write your post content here..."
+                    required></textarea>
+
+                <div class="character-count">
+
+                    <span id="contentCount">0</span>
+                    characters
+
+                </div>
+
+            </div>
+
+
+
+            <!-- BUTTONS -->
+
+            <div class="row g-3">
+
+                <div class="col-md-6">
+
+                    <a
+                        href="/"
+                        class="btn btn-outline-secondary btn-post w-100">
+
+                        <i class="bi bi-arrow-left"></i>
+
+                        Cancel
+
+                    </a>
+
+                </div>
+
+
+                <div class="col-md-6">
+
+                    <button
+                        type="submit"
+                        id="submitButton"
+                        class="btn btn-primary btn-post w-100">
+
+                        <i class="bi bi-send"></i>
+
+                        Publish Post
+
+                    </button>
+
+                </div>
+
+            </div>
+
+
+        </form>
+
+    </div>
+
+</div>
+
+
+
+<script
+    src="https://unpkg.com/aos@2.3.4/dist/aos.js">
+</script>
+
+
+<script>
+
+AOS.init();
+
+
+/* =====================================================
+   ELEMENTS
+===================================================== */
+
+const form =
+    document.getElementById("postForm");
+
+const title =
+    document.getElementById("title");
+
+const content =
+    document.getElementById("content");
+
+const button =
+    document.getElementById("submitButton");
+
+const errorBox =
+    document.getElementById("errorMessage");
+
+const errorText =
+    document.getElementById("errorText");
+
+const successBox =
+    document.getElementById("successMessage");
+
+const successText =
+    document.getElementById("successText");
+
+
+
+/* =====================================================
+   CHARACTER COUNT
+===================================================== */
+
+title.addEventListener(
+    "input",
+    function () {
+
+        document.getElementById(
+            "titleCount"
+        ).textContent =
+            title.value.length;
+
+    }
+);
+
+
+content.addEventListener(
+    "input",
+    function () {
+
+        document.getElementById(
+            "contentCount"
+        ).textContent =
+            content.value.length;
+
+    }
+);
+
+
+
+/* =====================================================
+   SUBMIT
+===================================================== */
+
+form.addEventListener(
+    "submit",
+    async function (event) {
+
+        event.preventDefault();
+
+
+        errorBox.classList.add("d-none");
+        successBox.classList.add("d-none");
+
+
+        const postTitle =
+            title.value.trim();
+
+        const postContent =
+            content.value.trim();
+
+
+        if (!postTitle) {
+
+            showError(
+                "Please enter a post title."
+            );
+
+            return;
+
+        }
+
+
+        if (!postContent) {
+
+            showError(
+                "Please enter post content."
+            );
+
+            return;
+
+        }
+
+
+        /* ==============================================
+           TOKEN
+        ============================================== */
+
+        const token =
+            localStorage.getItem("token");
+
+
+        console.log(
+            "TOKEN:",
+            token
+        );
+
+
+        if (!token) {
+
+            showError(
+                "You are not logged in. Please login first."
+            );
+
+            setTimeout(
+                function () {
+
+                    window.location.href =
+                        "/login/";
+
+                },
+                1500
+            );
+
+            return;
+
+        }
+
+
+
+        /* ==============================================
+           BUTTON LOADING
+        ============================================== */
+
+        button.disabled = true;
+
+        button.innerHTML = `
+
+            <span
+                class="spinner-border spinner-border-sm me-2">
+            </span>
+
+            Publishing...
+
+        `;
+
+
+
+        try {
+
+
+            /*
+             * IMPORTANT:
+             *
+             * Your Django REST API is:
+             *
+             * /api/posts/
+             */
+
+            const apiUrl =
+                window.location.origin +
+                "/api/posts/";
+
+
+            console.log(
+                "API URL:",
+                apiUrl
+            );
+
+
+            console.log(
+                "Sending data:",
+                {
+                    title: postTitle,
+                    content: postContent
+                }
+            );
+
+
+
+            /* ==========================================
+               FETCH
+            =========================================== */
+
+            const response =
+                await fetch(
+                    apiUrl,
+                    {
+
+                        method: "POST",
+
+                        headers: {
+
+                            "Content-Type":
+                                "application/json",
+
+                            "Accept":
+                                "application/json",
+
+                            "Authorization":
+                                "Token " +
+                                token
+
+                        },
+
+                        body:
+                            JSON.stringify({
+
+                                title:
+                                    postTitle,
+
+                                content:
+                                    postContent
+
+                            })
+
+                    }
+                );
+
+
+
+            console.log(
+                "HTTP STATUS:",
+                response.status
+            );
+
+
+
+            /* ==========================================
+               RESPONSE
+            =========================================== */
+
+            const responseText =
+                await response.text();
+
+
+            console.log(
+                "SERVER RESPONSE:",
+                responseText
+            );
+
+
+            let data = {};
+
+
+            if (responseText) {
+
+                try {
+
+                    data =
+                        JSON.parse(
+                            responseText
+                        );
+
+                }
+
+                catch (jsonError) {
+
+                    console.error(
+                        "JSON ERROR:",
+                        jsonError
+                    );
+
+
+                    throw new Error(
+
+                        "Django returned HTML instead of JSON. " +
+                        "Check /api/posts/ in your browser."
+
+                    );
+
+                }
+
+            }
+
+
+
+            /* ==========================================
+               401
+            =========================================== */
+
+            if (
+                response.status === 401
+            ) {
+
+                localStorage.removeItem(
+                    "token"
+                );
+
+                localStorage.removeItem(
+                    "username"
+                );
+
+
+                showError(
+                    "Your login session has expired. Please login again."
+                );
+
+
+                setTimeout(
+                    function () {
+
+                        window.location.href =
+                            "/login/";
+
+                    },
+                    1500
+                );
+
+
+                return;
+
+            }
+
+
+
+            /* ==========================================
+               403
+            =========================================== */
+
+            if (
+                response.status === 403
+            ) {
+
+                throw new Error(
+
+                    data.detail ||
+                    data.error ||
+                    "Permission denied."
+
+                );
+
+            }
+
+
+
+            /* ==========================================
+               OTHER ERRORS
+            =========================================== */
+
+            if (!response.ok) {
+
+                throw new Error(
+
+                    data.detail ||
+                    data.error ||
+                    "Unable to create post."
+
+                );
+
+            }
+
+
+
+            /* ==========================================
+               SUCCESS
+            =========================================== */
+
+            console.log(
+                "POST CREATED:",
+                data
+            );
+
+
+            successText.textContent =
+                "Post created successfully!";
+
+
+            successBox.classList.remove(
+                "d-none"
+            );
+
+
+            form.reset();
+
+
+            document.getElementById(
+                "titleCount"
+            ).textContent = "0";
+
+
+            document.getElementById(
+                "contentCount"
+            ).textContent = "0";
+
+
+
+            /* ==========================================
+               REDIRECT
+            =========================================== */
+
+            setTimeout(
+                function () {
+
+                    if (data.id) {
+
+                        window.location.href =
+                            "/post/" +
+                            data.id +
+                            "/";
+
+                    }
+
+                    else {
+
+                        window.location.href =
+                            "/";
+
+                    }
+
+                },
+                1000
+            );
+
+        }
+
+
+        catch (error) {
+
+            console.error(
+                "FETCH ERROR:",
+                error
+            );
+
+
+            /*
+             * This catches:
+             *
+             * Failed to fetch
+             *
+             * connection refused
+             *
+             * wrong port
+             * server stopped
+             */
+
+            if (
+                error.message ===
+                "Failed to fetch"
+            ) {
+
+                showError(
+
+                    "Cannot connect to Django server. " +
+                    "Make sure python manage.py runserver " +
+                    "is running and open this page from " +
+                    "http://127.0.0.1:8000/."
+
+                );
+
+            }
+
+            else {
+
+                showError(
+                    error.message
+                );
+
+            }
+
+
+            button.disabled =
+                false;
+
+
+            button.innerHTML = `
+
+                <i class="bi bi-send"></i>
+
+                Publish Post
+
+            `;
+
+        }
+
+    }
+);
+
+
+
+/* =====================================================
+   SHOW ERROR
+===================================================== */
+
+function showError(message) {
+
+    errorText.textContent =
+        message;
+
+    errorBox.classList.remove(
+        "d-none"
+    );
+
+}
+
+
+
+/* =====================================================
+   SHOW SUCCESS
+===================================================== */
+
+function showSuccess(message) {
+
+    successText.textContent =
+        message;
+
+    successBox.classList.remove(
+        "d-none"
+    );
+
+}
+
+</script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>Register | BlogSphere</title>
+
+
+    <!-- ==============================
+         BOOTSTRAP
+    =============================== -->
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet">
+
+
+    <!-- ==============================
+         BOOTSTRAP ICONS
+    =============================== -->
+
+    <link
+        rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+
+    <!-- ==============================
+         AOS ANIMATION
+    =============================== -->
+
+    <link
+        href="https://unpkg.com/aos@2.3.4/dist/aos.css"
+        rel="stylesheet">
+
+
+    <!-- ==============================
+         CSS
+    =============================== -->
+
+    <style>
+
+        body {
+
+            min-height: 100vh;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #eef5ff,
+                    #f8f9ff
+                );
+
+            font-family:
+                Arial,
+                sans-serif;
+
+        }
+
+
+        .register-container {
+
+            min-height: 100vh;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            padding: 40px 15px;
+
+        }
+
+
+        .register-card {
+
+            width: 100%;
+
+            max-width: 500px;
+
+            background: white;
+
+            padding: 40px;
+
+            border-radius: 25px;
+
+            box-shadow:
+                0 15px 40px
+                rgba(0, 0, 0, 0.10);
+
+        }
+
+
+        .register-icon {
+
+            width: 80px;
+
+            height: 80px;
+
+            margin: auto;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            border-radius: 50%;
+
+            background: #e8f1ff;
+
+            color: #0d6efd;
+
+            font-size: 38px;
+
+        }
+
+
+        .form-control {
+
+            padding: 12px 15px;
+
+            border-radius: 12px;
+
+        }
+
+
+        .input-group-text {
+
+            border-radius: 12px 0 0 12px;
+
+            background: #f8f9fa;
+
+        }
+
+
+        .btn-register {
+
+            padding: 12px;
+
+            border-radius: 12px;
+
+            font-weight: 600;
+
+        }
+
+
+        .btn-register:hover {
+
+            transform: translateY(-2px);
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     REGISTER CONTAINER
+====================================================== -->
+
+<div class="register-container">
+
+
+    <!-- =================================================
+         REGISTER CARD
+    ================================================== -->
+
+    <div
+        class="register-card"
+        data-aos="zoom-in">
+
+
+        <!-- =============================================
+             ICON + TITLE
+        ============================================== -->
+
+        <div class="text-center">
+
+
+            <div class="register-icon">
+
+                <i class="bi bi-person-plus"></i>
+
+            </div>
+
+
+            <h2 class="fw-bold mt-4">
+
+                Create Account
+
+            </h2>
+
+
+            <p class="text-muted">
+
+                Join the BlogSphere community
+
+            </p>
+
+        </div>
+
+
+        <!-- =============================================
+             ERROR MESSAGE
+        ============================================== -->
+
+        <div
+            id="registerError"
+            class="alert alert-danger d-none">
+
+        </div>
+
+
+        <!-- =============================================
+             SUCCESS MESSAGE
+        ============================================== -->
+
+        <div
+            id="registerSuccess"
+            class="alert alert-success d-none">
+
+        </div>
+
+
+        <!-- =============================================
+             REGISTER FORM
+        ============================================== -->
+
+        <form
+            id="registerForm"
+            class="mt-4">
+
+
+            <!-- =========================================
+                 USERNAME
+            ========================================== -->
+
+            <div class="mb-3">
+
+                <label
+                    class="form-label fw-semibold">
+
+                    Username
+
+                </label>
+
+
+                <div class="input-group">
+
+
+                    <span class="input-group-text">
+
+                        <i class="bi bi-person"></i>
+
+                    </span>
+
+
+                    <input
+                        type="text"
+                        id="registerUsername"
+                        class="form-control"
+                        placeholder="Choose username"
+                        autocomplete="username"
+                        required>
+
+
+                </div>
+
+            </div>
+
+
+            <!-- =========================================
+                 EMAIL
+            ========================================== -->
+
+            <div class="mb-3">
+
+                <label
+                    class="form-label fw-semibold">
+
+                    Email
+
+                </label>
+
+
+                <div class="input-group">
+
+
+                    <span class="input-group-text">
+
+                        <i class="bi bi-envelope"></i>
+
+                    </span>
+
+
+                    <input
+                        type="email"
+                        id="registerEmail"
+                        class="form-control"
+                        placeholder="Enter email"
+                        autocomplete="email"
+                        required>
+
+
+                </div>
+
+            </div>
+
+
+            <!-- =========================================
+                 PASSWORD
+            ========================================== -->
+
+            <div class="mb-3">
+
+                <label
+                    class="form-label fw-semibold">
+
+                    Password
+
+                </label>
+
+
+                <div class="input-group">
+
+
+                    <span class="input-group-text">
+
+                        <i class="bi bi-lock"></i>
+
+                    </span>
+
+
+                    <input
+                        type="password"
+                        id="registerPassword"
+                        class="form-control"
+                        placeholder="Create password"
+                        autocomplete="new-password"
+                        required>
+
+
+                </div>
+
+            </div>
+
+
+            <!-- =========================================
+                 CONFIRM PASSWORD
+            ========================================== -->
+
+            <div class="mb-4">
+
+                <label
+                    class="form-label fw-semibold">
+
+                    Confirm Password
+
+                </label>
+
+
+                <div class="input-group">
+
+
+                    <span class="input-group-text">
+
+                        <i class="bi bi-shield-lock"></i>
+
+                    </span>
+
+
+                    <input
+                        type="password"
+                        id="registerConfirmPassword"
+                        class="form-control"
+                        placeholder="Confirm password"
+                        autocomplete="new-password"
+                        required>
+
+
+                </div>
+
+            </div>
+
+
+            <!-- =========================================
+                 REGISTER BUTTON
+            ========================================== -->
+
+            <button
+                type="submit"
+                id="registerButton"
+                class="btn btn-primary
+                       btn-register
+                       w-100">
+
+
+                <i
+                    class="bi bi-person-check">
+                </i>
+
+
+                Create Account
+
+
+            </button>
+
+
+        </form>
+
+
+        <!-- =============================================
+             LOGIN LINK
+        ============================================== -->
+
+        <p
+            class="text-center
+                   mt-4
+                   mb-0">
+
+
+            Already have an account?
+
+
+            <a
+                href="/login/"
+                class="text-primary
+                       fw-semibold
+                       text-decoration-none">
+
+                Login
+
+            </a>
+
+
+        </p>
+
+
+        <!-- =============================================
+             HOME LINK
+        ============================================== -->
+
+        <div
+            class="text-center
+                   mt-3">
+
+
+            <a
+                href="/"
+                class="text-muted
+                       text-decoration-none">
+
+
+                <i class="bi bi-arrow-left"></i>
+
+
+                Back to Home
+
+
+            </a>
+
+
+        </div>
+
+
+    </div>
+
+</div>
+
+
+
+<!-- =====================================================
+     AOS JS
+====================================================== -->
+
+<script
+    src="https://unpkg.com/aos@2.3.4/dist/aos.js">
+</script>
+
+
+
+<!-- =====================================================
+     REGISTER JAVASCRIPT
+====================================================== -->
+
+<script>
+
+
+/* =====================================================
+   START AOS
+===================================================== */
+
+AOS.init();
+
+
+
+/* =====================================================
+   GET FORM
+===================================================== */
+
+const registerForm =
+    document.getElementById(
+        "registerForm"
+    );
+
+
+
+/* =====================================================
+   FORM SUBMIT
+===================================================== */
+
+registerForm.addEventListener(
+    "submit",
+    async function(event) {
+
+
+        /* ==============================================
+           STOP NORMAL FORM SUBMISSION
+        =============================================== */
+
+        event.preventDefault();
+
+
+
+        /* ==============================================
+           GET INPUT VALUES
+        =============================================== */
+
+        const username =
+            document
+                .getElementById(
+                    "registerUsername"
+                )
+                .value
+                .trim();
+
+
+        const email =
+            document
+                .getElementById(
+                    "registerEmail"
+                )
+                .value
+                .trim();
+
+
+        const password =
+            document
+                .getElementById(
+                    "registerPassword"
+                )
+                .value;
+
+
+        const confirmPassword =
+            document
+                .getElementById(
+                    "registerConfirmPassword"
+                )
+                .value;
+
+
+
+        /* ==============================================
+           GET MESSAGE BOXES
+        =============================================== */
+
+        const errorBox =
+            document.getElementById(
+                "registerError"
+            );
+
+
+        const successBox =
+            document.getElementById(
+                "registerSuccess"
+            );
+
+
+        const button =
+            document.getElementById(
+                "registerButton"
+            );
+
+
+
+        /* ==============================================
+           CLEAR OLD MESSAGES
+        =============================================== */
+
+        errorBox.textContent = "";
+
+        successBox.textContent = "";
+
+        errorBox.classList.add(
+            "d-none"
+        );
+
+        successBox.classList.add(
+            "d-none"
+        );
+
+
+
+        /* ==============================================
+           CHECK USERNAME
+        =============================================== */
+
+        if (username === "") {
+
+            errorBox.textContent =
+                "Please enter a username.";
+
+            errorBox.classList.remove(
+                "d-none"
+            );
+
+            return;
+
+        }
+
+
+
+        /* ==============================================
+           CHECK EMAIL
+        =============================================== */
+
+        if (email === "") {
+
+            errorBox.textContent =
+                "Please enter your email.";
+
+            errorBox.classList.remove(
+                "d-none"
+            );
+
+            return;
+
+        }
+
+
+
+        /* ==============================================
+           CHECK PASSWORD
+        =============================================== */
+
+        if (password === "") {
+
+            errorBox.textContent =
+                "Please enter a password.";
+
+            errorBox.classList.remove(
+                "d-none"
+            );
+
+            return;
+
+        }
+
+
+
+        /* ==============================================
+           PASSWORD LENGTH
+        =============================================== */
+
+        if (password.length < 6) {
+
+            errorBox.textContent =
+                "Password must be at least 6 characters.";
+
+            errorBox.classList.remove(
+                "d-none"
+            );
+
+            return;
+
+        }
+
+
+
+        /* ==============================================
+           CONFIRM PASSWORD
+        =============================================== */
+
+        if (
+            password !==
+            confirmPassword
+        ) {
+
+            errorBox.textContent =
+                "Passwords do not match.";
+
+            errorBox.classList.remove(
+                "d-none"
+            );
+
+            return;
+
+        }
+
+
+
+        /* ==============================================
+           DISABLE BUTTON
+        =============================================== */
+
+        button.disabled = true;
+
+
+        button.innerHTML = `
+
+            <span
+                class="spinner-border
+                       spinner-border-sm
+                       me-2">
+            </span>
+
+            Creating Account...
+
+        `;
+
+
+
+        /* ==============================================
+           SEND DATA TO DJANGO REST API
+        =============================================== */
+
+        try {
+
+
+            console.log(
+                "Sending registration request..."
+            );
+
+
+            const response =
+                await fetch(
+                    "/api/register/",
+                    {
+
+                        method: "POST",
+
+
+                        headers: {
+
+                            "Content-Type":
+                                "application/json",
+
+                            "Accept":
+                                "application/json"
+
+                        },
+
+
+                        body:
+                            JSON.stringify({
+
+                                username:
+                                    username,
+
+                                email:
+                                    email,
+
+                                password:
+                                    password
+
+                            })
+
+                    }
+                );
+
+
+
+            /* ==========================================
+               READ API RESPONSE
+            =========================================== */
+
+            const data =
+                await response.json();
+
+
+
+            console.log(
+                "Registration response:",
+                data
+            );
+
+
+
+            /* ==========================================
+               API ERROR
+            =========================================== */
+
+            if (!response.ok) {
+
+
+                let message =
+                    "Registration failed.";
+
+
+                if (data.error) {
+
+                    message =
+                        data.error;
+
+                }
+
+
+                throw new Error(
+                    message
+                );
+
+            }
+
+
+
+            /* ==========================================
+               REGISTRATION SUCCESS
+            =========================================== */
+
+            successBox.textContent =
+                "Account created successfully! Redirecting to login...";
+
+
+            successBox.classList.remove(
+                "d-none"
+            );
+
+
+
+            /* ==========================================
+               SAVE USERNAME
+            =========================================== */
+
+            if (
+                data.user &&
+                data.user.username
+            ) {
+
+                localStorage.setItem(
+                    "registered_username",
+                    data.user.username
+                );
+
+            }
+
+
+
+            /* ==========================================
+               REDIRECT TO LOGIN
+            =========================================== */
+
+            setTimeout(
+                function() {
+
+                    window.location.href =
+                        "/login/";
+
+                },
+                1200
+            );
+
+
+        }
+
+
+        /* ==============================================
+           ERROR HANDLING
+        =============================================== */
+
+        catch(error) {
+
+
+            console.error(
+                "Registration error:",
+                error
+            );
+
+
+            errorBox.textContent =
+                error.message ||
+                "Something went wrong during registration.";
+
+
+            errorBox.classList.remove(
+                "d-none"
+            );
+
+
+
+            /* ==========================================
+               ENABLE BUTTON AGAIN
+            =========================================== */
+
+            button.disabled =
+                false;
+
+
+            button.innerHTML = `
+
+                <i
+                    class="bi bi-person-check">
+                </i>
+
+                Create Account
+
+            `;
+
+        }
+
+    }
+
+);
+
+</script>
+
+
+</body>
+
+</html>
